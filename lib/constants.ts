@@ -10,6 +10,8 @@ import {
 export const COMPANY_NAME = "Anixo";
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 export const CAL_COM_USERNAME = process.env.NEXT_PUBLIC_CAL_COM_USERNAME;
+export const CONTACT_EMAIL = "dev.vaibhav01@gmail.com";
+export const CONTACT_PHONE = "+91 7760779474";
 
 export const SERVICES = [
   {

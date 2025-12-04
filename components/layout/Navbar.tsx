@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, COMPANY_NAME, WHATSAPP_NUMBER } from "@/lib/constants";
+import Link from "next/link";
+import { NAV_LINKS, COMPANY_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 
@@ -27,10 +28,6 @@ export default function Navbar() {
       setMobileMenuOpen(false);
     }
   };
-
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "I want website services"
-  )}`;
 
   return (
     <>
@@ -78,12 +75,9 @@ export default function Navbar() {
                   {link.label}
                 </motion.button>
               ))}
-              <Button
-                onClick={() => window.open(whatsappUrl, "_blank")}
-                size="sm"
-              >
-                Chat Now
-              </Button>
+              <Link href="/contact">
+                <Button size="sm">Contact</Button>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -135,16 +129,11 @@ export default function Navbar() {
                 transition={{ delay: 0.3 }}
                 className="mt-4 relative z-10"
               >
-                <Button
-                  onClick={() => {
-                    window.open(whatsappUrl, "_blank");
-                    setMobileMenuOpen(false);
-                  }}
-                  size="lg"
-                  className="w-full"
-                >
-                  Chat Now
-                </Button>
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  <Button size="lg" className="w-full">
+                    Contact
+                  </Button>
+                </Link>
               </motion.div>
             </div>
           </motion.div>
