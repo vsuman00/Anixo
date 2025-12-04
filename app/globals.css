@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --color-accent: #ff6b6b;
+    --color-accent-hover: #ff5757;
+    --color-accent-active: #ff4040;
+    --color-accent-light: #ffe5e5;
+
+    --color-primary: #000000;
+    --color-primary-hover: #1a1a1a;
+
+    --color-secondary: #ffffff;
+    --color-secondary-hover: #f8f9fa;
+
+    /* Blue Gradient Colors */
+    --color-blue-deep: #0a0f1a;
+    --color-blue-dark: #0d1424;
+    --color-blue-mid: #111d35;
+    --color-blue-glow: #1e3a5f;
+    --color-blue-accent: #2563eb;
+    --color-blue-light: #3b82f6;
+
+    /* Semantic Colors */
+    --color-success: #4caf50;
+    --color-success-light: #e8f5e9;
+    --color-error: #f44336;
+    --color-error-light: #ffebee;
+    --color-warning: #ff9800;
+    --color-warning-light: #fff3e0;
+    --color-info: #2196f3;
+    --color-info-light: #e3f2fd;
+
+    /* Neutral Grays */
+    --color-gray-50: #f8f9fa;
+    --color-gray-100: #f5f5f5;
+    --color-gray-200: #e0e0e0;
+    --color-gray-300: #bdbdbd;
+    --color-gray-400: #9e9e9e;
+    --color-gray-500: #757575;
+    --color-gray-600: #666666;
+    --color-gray-700: #424242;
+    --color-gray-800: #2d2d2d;
+    --color-gray-900: #1a1a1a;
+
+    /* Text Colors */
+    --color-text-primary: #000000;
+    --color-text-secondary: #666666;
+    --color-text-muted: #9e9e9e;
+    --color-text-inverse: #ffffff;
+
+    /* Background Colors */
+    --color-bg-default: #ffffff;
+    --color-bg-muted: #f8f9fa;
+    --color-bg-dark: #0a0f1a;
+    --color-bg-darker: #050810;
+
+    /* Border Colors */
+    --color-border-default: #e0e0e0;
+    --color-border-muted: #f5f5f5;
+    --color-border-strong: #bdbdbd;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+    --shadow-glow: 0 0 30px rgba(255, 107, 107, 0.3);
+    --shadow-glow-hover: 0 0 40px rgba(255, 107, 107, 0.4);
+    --shadow-blue-glow: 0 0 60px rgba(59, 130, 246, 0.15);
+
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-bg-light: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-light: rgba(255, 255, 255, 0.12);
+
+    /* Theme variables for compatibility */
+    --primary: 0 0% 0%;
+    --accent: 0 100% 71%;
+    --background: 220 50% 5%;
+    --foreground: 0 0% 100%;
+    --muted: 220 30% 12%;
+    --muted-foreground: 0 0% 62%;
+    --border: 220 30% 15%;
+    --card: 220 40% 8%;
+    --card-foreground: 0 0% 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: 
+      /* Large blue glow - top left */ radial-gradient(
+        ellipse 100% 80% at 0% 0%,
+        rgba(37, 99, 235, 0.25) 0%,
+        transparent 50%
+      ),
+      /* Blue glow - top right */
+        radial-gradient(
+          ellipse 60% 50% at 100% 10%,
+          rgba(59, 130, 246, 0.2) 0%,
+          transparent 45%
+        ),
+      /* Accent glow - bottom right */
+        radial-gradient(
+          ellipse 50% 40% at 90% 90%,
+          rgba(30, 64, 175, 0.2) 0%,
+          transparent 50%
+        ),
+      /* Blue glow - bottom left */
+        radial-gradient(
+          ellipse 70% 50% at 10% 80%,
+          rgba(37, 99, 235, 0.15) 0%,
+          transparent 50%
+        ),
+      /* Center subtle glow */
+        radial-gradient(
+          ellipse 60% 40% at 50% 50%,
+          rgba(59, 130, 246, 0.08) 0%,
+          transparent 60%
+        ),
+      /* Base gradient - deep blue tones */
+        linear-gradient(
+          180deg,
+          #030712 0%,
+          #0c1929 15%,
+          #0f2847 35%,
+          #0d1f3c 50%,
+          #0a1628 70%,
+          #050a14 100%
+        );
+    background-attachment: fixed;
+    color: var(--color-text-inverse);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Glass morphism utilities */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-light {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border-light);
+  }
+
+  /* Accent glow */
+  .accent-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .accent-glow-hover:hover {
+    box-shadow: var(--shadow-glow-hover);
+  }
+
+  /* Blue glow effect */
+  .blue-glow {
+    box-shadow: var(--shadow-blue-glow);
+  }
+
+  /* Animated gradient background */
+  .bg-gradient-animated {
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
