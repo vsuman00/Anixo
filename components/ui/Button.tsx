@@ -23,12 +23,12 @@ export default function Button({
 
   const variants = {
     primary:
-      "bg-accent text-white hover:bg-accent-hover shadow-glow hover:shadow-glow-hover",
+      "bg-blue-500 text-white hover:bg-blue-600 shadow-glow hover:shadow-glow-hover dark:bg-blue-600 dark:hover:bg-blue-500",
     secondary:
-      "bg-white/10 backdrop-blur-sm text-white border border-white/20 hover:bg-white/20 hover:border-white/30",
+      "bg-white/80 dark:bg-white/10 backdrop-blur-sm text-slate-700 dark:text-white border border-slate-200 dark:border-white/20 hover:bg-white dark:hover:bg-white/20 hover:border-slate-300 dark:hover:border-white/30",
     outline:
-      "border-2 border-accent text-accent hover:bg-accent hover:text-white",
-    ghost: "text-gray-400 hover:text-white hover:bg-white/10",
+      "border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white",
+    ghost: "text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10",
   };
 
   const sizes = {

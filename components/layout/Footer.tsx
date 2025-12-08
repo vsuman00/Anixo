@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { COMPANY_NAME, SOCIAL_LINKS, NAV_LINKS } from "@/lib/constants";
 import { Twitter, Linkedin, Github } from "lucide-react";
 
-// Map social network names to their icons
 const socialIcons: Record<
   string,
   React.ComponentType<{ className?: string }>
@@ -18,33 +17,29 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative pt-20 pb-8 overflow-hidden bg-linear-to-b from-black/80 via-gray-950 to-black">
-      {/* Section divider */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
+    <footer className="relative pt-20 pb-8 overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
 
-      {/* Background glow */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[200px] bg-blue-500/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 left-1/4 w-[400px] h-[200px] bg-blue-400/5 dark:bg-blue-500/5 rounded-full blur-[100px]" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-          {/* Brand Column */}
           <div className="md:col-span-1">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-2xl font-bold text-white mb-4"
+              className="text-2xl font-bold text-foreground mb-4"
             >
               {COMPANY_NAME}
             </motion.div>
-            <p className="text-gray-400 mb-6">
+            <p className="text-muted-foreground mb-6">
               We build stunning, high-converting websites that drive real
               business growth.
             </p>
 
-            {/* Social Links */}
             <div className="flex gap-4">
               {SOCIAL_LINKS.map((social, index) => {
                 const IconComponent = socialIcons[social.name];
@@ -60,7 +55,7 @@ export default function Footer() {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-accent hover:border-accent/30 transition-colors"
+                    className="w-10 h-10 rounded-lg glass border-blue-500/10 flex items-center justify-center text-muted-foreground hover:text-blue-500 hover:border-blue-500/30 transition-colors"
                   >
                     {IconComponent && <IconComponent className="w-5 h-5" />}
                   </motion.a>
@@ -69,13 +64,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-bold text-white mb-4"
+              className="font-bold text-foreground mb-4"
             >
               Quick Links
             </motion.h3>
@@ -90,7 +84,7 @@ export default function Footer() {
                 >
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-accent transition-colors"
+                    className="text-muted-foreground hover:text-blue-500 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -99,35 +93,33 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-bold text-white mb-4"
+              className="font-bold text-foreground mb-4"
             >
               Get In Touch
             </motion.h3>
-            <ul className="space-y-3 text-gray-400">
+            <ul className="space-y-3 text-muted-foreground">
               <li>dev.vaibhav01@gmail.com</li>
               <li>+91 7760779474</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="pt-8 border-t border-blue-500/10 flex flex-col md:flex-row justify-between items-center gap-4"
         >
-          <p className="text-gray-500 text-sm">
+          <p className="text-muted-foreground text-sm">
             © {currentYear} {COMPANY_NAME}. All rights reserved.
           </p>
-          <p className="text-gray-500 text-sm">
-            Made with <span className="text-accent">♥</span> in India
+          <p className="text-muted-foreground text-sm">
+            Made with <span className="text-blue-500">♥</span> in India
           </p>
         </motion.div>
       </div>

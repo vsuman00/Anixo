@@ -26,11 +26,11 @@ export default function Accordion({
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between p-6 text-left"
       >
-        <span className="font-semibold text-white text-lg">{title}</span>
+        <span className="font-semibold text-foreground text-lg">{title}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
-          className="text-accent"
+          className="text-blue-500"
         >
           <ChevronDown className="w-5 h-5" />
         </motion.div>

@@ -127,24 +127,28 @@ export const TESTIMONIALS = [
     author: "Sarah Johnson",
     role: "CEO, TechStart Inc",
     avatar: "SJ",
+    image: "/images/testimonial-1.png",
   },
   {
     text: "The attention to detail and professionalism exceeded our expectations. Our new e-commerce site is not only beautiful but also incredibly fast and easy to manage.",
     author: "Michael Chen",
     role: "Founder, ShopLocal",
     avatar: "MC",
+    image: "/images/testimonial-2.png",
   },
   {
     text: "From the initial consultation to the final launch, the communication was excellent. They really understood our vision and delivered beyond what we imagined.",
     author: "Valentina Coletti",
     role: "UX Designer",
     avatar: "VC",
+    image: "/images/testimonial-1.png",
   },
   {
     text: "Best investment we made for our business. The SEO optimization alone has tripled our organic traffic in just three months. Highly recommended!",
     author: "David Martinez",
     role: "Marketing Director",
     avatar: "DM",
+    image: "/images/testimonial-2.png",
   },
 ];
 

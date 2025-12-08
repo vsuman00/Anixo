@@ -26,17 +26,17 @@ export default function Card({
         "rounded-2xl p-6 transition-all duration-300",
         glass
           ? [
-              "bg-white/5 backdrop-blur-xl",
-              "border border-white/10",
-              "shadow-glass",
-              "hover:bg-white/8 hover:border-white/15 hover:shadow-glass-lg",
-              // Glass reflection
+              "glass-card",
+              "bg-white/70 dark:bg-slate-900/50",
+              "border border-white/50 dark:border-blue-500/20",
+              "shadow-glass dark:shadow-glass-dark",
+              "hover:bg-white/80 dark:hover:bg-slate-900/70 hover:border-blue-200/50 dark:hover:border-blue-500/30 hover:shadow-glass-lg dark:hover:shadow-glass-dark-lg",
               "relative overflow-hidden",
-              "before:absolute before:inset-0 before:bg-linear-to-br before:from-white/5 before:via-transparent before:to-transparent before:pointer-events-none",
+              "before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/30 dark:before:from-blue-500/5 before:via-transparent before:to-transparent before:pointer-events-none",
             ]
           : [
-              "bg-gray-900",
-              "border border-gray-800",
+              "bg-white dark:bg-gray-900",
+              "border border-slate-200 dark:border-gray-800",
               "shadow-lg",
               "hover:shadow-xl",
             ],
@@ -44,9 +44,8 @@ export default function Card({
       )}
       {...props}
     >
-      {/* Top edge highlight */}
       {glass && (
-        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-400/30 dark:via-blue-400/20 to-transparent" />
       )}
       <div className="relative z-10">{children}</div>
     </motion.div>
