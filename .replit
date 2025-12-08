@@ -1,0 +1,12 @@
+modules = ["nodejs-20", "web"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+NEXT_PUBLIC_WHATSAPP_NUMBER = "7760779474"
+NEXT_PUBLIC_CAL_COM_USERNAME = "vaibhav-suman"
